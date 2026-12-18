@@ -1,0 +1,1373 @@
+{% extends "base.html" %}
+
+{% block title %}
+Learning Roadmap | CareerPilot AI
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    /* =========================================================
+       PAGE
+    ========================================================= */
+
+    .roadmap-page {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .roadmap-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 25px;
+        margin-bottom: 28px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .header-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #8b5cf6
+        );
+
+        font-size: 25px;
+
+        box-shadow:
+            0 0 25px rgba(79, 70, 229, 0.35);
+    }
+
+    .roadmap-header h1 {
+        font-size: 30px;
+        margin-bottom: 6px;
+    }
+
+    .roadmap-header p {
+        color: #8995b3;
+        font-size: 14px;
+    }
+
+
+    /* =========================================================
+       ROLE SELECTOR
+    ========================================================= */
+
+    .role-selector {
+        min-width: 260px;
+
+        padding: 13px 16px;
+
+        border: 1px solid #24355d;
+        border-radius: 13px;
+
+        background: #0c1429;
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .role-selector-icon {
+        font-size: 22px;
+    }
+
+    .role-selector-content {
+        flex: 1;
+    }
+
+    .role-selector-label {
+        color: #8995b3;
+        font-size: 11px;
+        margin-bottom: 3px;
+    }
+
+    .role-selector-value {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       TARGET ROLE
+    ========================================================= */
+
+    .target-role-card {
+        position: relative;
+        overflow: hidden;
+
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+
+        gap: 30px;
+
+        padding: 30px;
+
+        margin-bottom: 34px;
+
+        border-radius: 16px;
+
+        border: 1px solid #2858bd;
+
+        background:
+            radial-gradient(
+                circle at 100% 50%,
+                rgba(99, 55, 220, 0.35),
+                transparent 35%
+            ),
+            linear-gradient(
+                110deg,
+                #0d214b,
+                #101936
+            );
+
+        box-shadow:
+            0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .target-role-card::after {
+        content: "";
+
+        position: absolute;
+
+        width: 250px;
+        height: 250px;
+
+        right: -100px;
+        top: -100px;
+
+        border-radius: 50%;
+
+        background: rgba(124, 58, 237, 0.15);
+
+        filter: blur(25px);
+    }
+
+    .role-main {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+
+        position: relative;
+        z-index: 2;
+    }
+
+    .role-big-icon {
+        width: 82px;
+        height: 82px;
+
+        flex-shrink: 0;
+
+        border-radius: 22px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 38px;
+
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+        box-shadow:
+            0 0 35px rgba(79, 70, 229, 0.35);
+    }
+
+    .role-label {
+        color: #6da5ff;
+        font-size: 13px;
+        margin-bottom: 7px;
+        font-weight: 600;
+    }
+
+    .role-main h2 {
+        font-size: 25px;
+        margin-bottom: 9px;
+    }
+
+    .role-description {
+        color: #a4b1cf;
+        font-size: 13px;
+        line-height: 1.6;
+        max-width: 560px;
+    }
+
+
+    /* =========================================================
+       REQUIRED SKILLS
+    ========================================================= */
+
+    .required-skills {
+        position: relative;
+        z-index: 2;
+
+        border-left: 1px solid rgba(115, 142, 194, 0.25);
+
+        padding-left: 28px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .required-skills h3 {
+        color: #5da3ff;
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    .skill-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .skill-chip {
+        padding: 8px 13px;
+
+        border-radius: 30px;
+
+        background: #102e61;
+
+        border: 1px solid #24549b;
+
+        color: #dce9ff;
+
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+       SECTION HEADER
+    ========================================================= */
+
+    .section-header {
+        margin-bottom: 17px;
+    }
+
+    .section-header h2 {
+        font-size: 21px;
+
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 5px;
+    }
+
+    .section-header p {
+        color: #8995b3;
+        font-size: 13px;
+    }
+
+
+    /* =========================================================
+       ROADMAP
+    ========================================================= */
+
+    .roadmap-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        margin-bottom: 35px;
+    }
+
+    .roadmap-stage {
+        display: grid;
+
+        grid-template-columns:
+            65px
+            minmax(250px, 1.25fr)
+            minmax(210px, 1fr)
+            280px;
+
+        align-items: center;
+
+        min-height: 118px;
+
+        padding: 17px;
+
+        border: 1px solid #193663;
+
+        border-radius: 13px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #09162d,
+                #0b1831
+            );
+
+        transition:
+            transform 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .roadmap-stage:hover {
+        transform: translateY(-2px);
+
+        border-color: #315fa9;
+
+        box-shadow:
+            0 12px 35px rgba(0, 0, 0, 0.25);
+    }
+
+
+    /* =========================================================
+       STAGE NUMBER
+    ========================================================= */
+
+    .stage-number {
+        width: 49px;
+        height: 49px;
+
+        border-radius: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+
+        border: 2px solid #3d7df0;
+
+        color: white;
+
+        font-size: 16px;
+        font-weight: 800;
+
+        box-shadow:
+            0 0 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .roadmap-stage:nth-child(2) .stage-number {
+        background: linear-gradient(
+            135deg,
+            #7c3aed,
+            #6366f1
+        );
+
+        border-color: #8b5cf6;
+    }
+
+    .roadmap-stage:nth-child(3) .stage-number {
+        background: linear-gradient(
+            135deg,
+            #10b981,
+            #059669
+        );
+
+        border-color: #10b981;
+    }
+
+    .roadmap-stage:nth-child(4) .stage-number {
+        background: linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+        border-color: #f97316;
+    }
+
+    .roadmap-stage:nth-child(5) .stage-number {
+        background: linear-gradient(
+            135deg,
+            #ec4899,
+            #db2777
+        );
+
+        border-color: #ec4899;
+    }
+
+
+    /* =========================================================
+       STAGE INFO
+    ========================================================= */
+
+    .stage-info {
+        padding-right: 20px;
+    }
+
+    .stage-info h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .stage-info p {
+        color: #8d9ab7;
+
+        font-size: 12px;
+
+        line-height: 1.5;
+
+        max-width: 400px;
+    }
+
+
+    /* =========================================================
+       STAGE SKILLS
+    ========================================================= */
+
+    .stage-skills {
+        border-left: 1px solid #1d3155;
+
+        padding-left: 20px;
+    }
+
+    .stage-skills-label {
+        color: #6d82a8;
+
+        font-size: 10px;
+
+        text-transform: uppercase;
+
+        letter-spacing: 0.8px;
+
+        margin-bottom: 8px;
+    }
+
+    .stage-skill-list {
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: 6px;
+    }
+
+    .stage-skill {
+        padding: 6px 10px;
+
+        border-radius: 20px;
+
+        background: #102d58;
+
+        color: #c7dcff;
+
+        font-size: 10px;
+
+        border: 1px solid #1d4c88;
+    }
+
+
+    /* =========================================================
+       ACTIONS
+    ========================================================= */
+
+    .stage-actions {
+        border-left: 1px solid #1d3155;
+
+        padding-left: 20px;
+
+        display: flex;
+        justify-content: flex-end;
+
+        gap: 9px;
+    }
+
+    .action-button {
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+
+        padding: 10px 15px;
+
+        border-radius: 9px;
+
+        text-decoration: none;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        transition: 0.2s;
+    }
+
+    .learn-button {
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+        color: white;
+
+        box-shadow:
+            0 5px 15px rgba(79, 70, 229, 0.2);
+    }
+
+    .learn-button:hover {
+        transform: translateY(-1px);
+
+        box-shadow:
+            0 8px 22px rgba(79, 70, 229, 0.35);
+    }
+
+    .practice-button {
+        background: transparent;
+
+        color: #b9ccff;
+
+        border: 1px solid #3b62a7;
+    }
+
+    .practice-button:hover {
+        background: #132a50;
+
+        border-color: #5f88d8;
+    }
+
+    .interview-button {
+        background: linear-gradient(
+            135deg,
+            #ec4899,
+            #7c3aed
+        );
+
+        color: white;
+
+        border: none;
+    }
+
+
+    /* =========================================================
+       BOTTOM GRID
+    ========================================================= */
+
+        .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding-bottom: 30px;
+    }
+
+    .bottom-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .bottom-card {
+        border: 1px solid #1b355c;
+
+        border-radius: 14px;
+
+        background: #0a162d;
+
+        padding: 20px;
+    }
+
+    .bottom-card-header {
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 11px;
+
+        margin-bottom: 18px;
+    }
+
+    .bottom-card-icon {
+        font-size: 21px;
+    }
+
+    .bottom-card-header h3 {
+        font-size: 14px;
+
+        margin-bottom: 4px;
+    }
+
+    .bottom-card-header p {
+        color: #7788aa;
+
+        font-size: 11px;
+    }
+
+
+    /* =========================================================
+       RESOURCES
+    ========================================================= */
+
+    .resource-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, 1fr);
+
+        gap: 8px;
+    }
+
+    .resource-card {
+        min-height: 112px;
+
+        padding: 12px;
+
+        border: 1px solid #1c3862;
+
+        border-radius: 10px;
+
+        background: #0c1b34;
+
+        text-decoration: none;
+
+        color: white;
+
+        transition: 0.2s;
+    }
+
+    .resource-card:hover {
+        transform: translateY(-2px);
+
+        border-color: #4271c4;
+
+        background: #102341;
+    }
+
+    .resource-icon {
+        height: 35px;
+
+        display: flex;
+
+        align-items: center;
+
+        font-size: 20px;
+
+        margin-bottom: 8px;
+    }
+    .resource-name {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .resource-description {
+        color: #7f91b2;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .resource-visit {
+        display: block;
+
+        color: #5e9cff;
+
+        font-size: 9px;
+
+        margin-top: 9px;
+    }
+
+
+    /* =========================================================
+       PROJECTS
+    ========================================================= */
+
+    .project-item,
+    .interview-item {
+        display: flex;
+
+        align-items: center;
+
+        gap: 11px;
+
+        padding: 11px 0;
+
+        border-bottom: 1px solid #172b4b;
+    }
+
+    .project-item:last-child,
+    .interview-item:last-child {
+        border-bottom: none;
+    }
+
+    .project-icon,
+    .interview-icon {
+        width: 31px;
+        height: 31px;
+
+        flex-shrink: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 8px;
+
+        background: #122c4e;
+
+        font-size: 15px;
+    }
+
+    .project-content,
+    .interview-content {
+        flex: 1;
+    }
+
+    .project-name,
+    .interview-name {
+        font-size: 11px;
+
+        font-weight: 700;
+
+        margin-bottom: 3px;
+    }
+
+    .project-description,
+    .interview-description {
+        color: #7789aa;
+
+        font-size: 9px;
+    }
+
+    .arrow {
+        color: #5c9bff;
+
+        font-size: 16px;
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 1100px) {
+
+        .roadmap-stage {
+            grid-template-columns:
+                60px
+                1fr
+                1fr;
+        }
+
+        .stage-actions {
+            grid-column: 2 / 4;
+
+            border-left: none;
+
+            border-top: 1px solid #1d3155;
+
+            padding-left: 0;
+
+            padding-top: 12px;
+
+            justify-content: flex-start;
+        }
+
+        .bottom-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .bottom-card:first-child {
+            grid-column: 1 / 3;
+        }
+    }
+
+
+    @media (max-width: 800px) {
+
+        .roadmap-header {
+            flex-direction: column;
+        }
+
+        .role-selector {
+            width: 100%;
+        }
+
+        .target-role-card {
+            grid-template-columns: 1fr;
+        }
+
+        .required-skills {
+            border-left: none;
+
+            border-top: 1px solid rgba(115, 142, 194, 0.25);
+
+            padding-left: 0;
+
+            padding-top: 22px;
+        }
+
+        .roadmap-stage {
+            grid-template-columns: 55px 1fr;
+        }
+
+        .stage-skills {
+            grid-column: 2;
+
+            border-left: none;
+
+            padding-left: 0;
+
+            margin-top: 12px;
+        }
+
+        .stage-actions {
+            grid-column: 2;
+
+            margin-top: 8px;
+        }
+
+        .bottom-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .bottom-card:first-child {
+            grid-column: auto;
+        }
+
+        .resource-grid {
+            grid-template-columns:
+                repeat(2, 1fr);
+        }
+    }
+
+
+    @media (max-width: 550px) {
+
+        .roadmap-header h1 {
+            font-size: 25px;
+        }
+
+        .target-role-card {
+            padding: 22px;
+        }
+
+        .role-main {
+            align-items: flex-start;
+        }
+
+        .role-big-icon {
+            width: 60px;
+            height: 60px;
+
+            font-size: 28px;
+        }
+
+        .role-main h2 {
+            font-size: 20px;
+        }
+
+        .roadmap-stage {
+            grid-template-columns: 1fr;
+
+            padding: 16px;
+        }
+
+        .stage-number {
+            margin-bottom: 8px;
+        }
+
+        .stage-skills,
+        .stage-actions {
+            grid-column: auto;
+        }
+
+        .stage-actions {
+            justify-content: flex-start;
+        }
+
+        .resource-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="roadmap-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="roadmap-header">
+
+        <div class="header-left">
+
+            <div class="header-icon">
+                🗺️
+            </div>
+
+            <div>
+
+                <h1>
+                    Learning Roadmap
+                </h1>
+
+                <p>
+                    Your personalized path to become job-ready for your target role.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="role-selector">
+
+            <div class="role-selector-icon">
+                {{ roadmap.role_icon }}
+            </div>
+
+            <div class="role-selector-content">
+
+                <div class="role-selector-label">
+                    Target Role
+                </div>
+
+                <div class="role-selector-value">
+                    {{ roadmap.role_name }}
+                </div>
+
+            </div>
+
+            <span>
+               ⌄
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TARGET ROLE
+    ====================================================== -->
+
+    <div class="target-role-card">
+
+        <div class="role-main">
+
+            <div class="role-big-icon">
+                {{ roadmap.role_icon }}
+            </div>
+
+            <div>
+
+                <div class="role-label">
+                    Your Target Role
+                </div>
+
+                <h2>
+                    {{ roadmap.role_name }}
+                </h2>
+
+                <p class="role-description">
+                    {{ roadmap.description }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="required-skills">
+
+            <h3>
+                Required Skills
+            </h3>
+
+            <div class="skill-chips">
+
+                {% for skill in roadmap.skills %}
+
+                    <span class="skill-chip">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ROADMAP HEADER
+    ====================================================== -->
+
+    <div class="section-header">
+
+        <h2>
+            📖 Your Learning Roadmap
+        </h2>
+
+        <p>
+            Follow these stages to build the skills and experience required for your target role.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         ROADMAP STAGES
+    ====================================================== -->
+
+    <div class="roadmap-list">
+
+        {% for stage in roadmap.stages %}
+
+        <div class="roadmap-stage">
+
+            <div class="stage-number">
+                {{ stage.number }}
+            </div>
+
+
+            <div class="stage-info">
+
+                <h3>
+                    {{ stage.title }}
+                </h3>
+
+                <p>
+                    {{ stage.description }}
+                </p>
+
+            </div>
+
+
+            <div class="stage-skills">
+
+                <div class="stage-skills-label">
+                    Key Skills
+                </div>
+
+                <div class="stage-skill-list">
+
+                    {% for skill in stage.skills %}
+
+                        <span class="stage-skill">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="stage-actions">
+
+                {% if stage.interview %}
+
+                    <a
+                        href="{{ stage.learn_url }}"
+                        class="action-button interview-button"
+                    >
+                        🎯 Practice Interview
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{{ stage.learn_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="action-button learn-button"
+                    >
+                        📖 Learn
+                    </a>
+
+                    <a
+                        href="{{ stage.practice_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="action-button practice-button"
+                    >
+                        💻 Practice
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         BOTTOM GRID
+    ====================================================== -->
+
+    <div class="bottom-grid">
+
+
+        <!-- =================================================
+             RESOURCES
+        ================================================== -->
+
+        <div class="bottom-card">
+
+            <div class="bottom-card-header">
+
+                <div class="bottom-card-icon">
+                    📚
+                </div>
+
+                <div>
+
+                    <h3>
+                        Recommended Official Resources
+                    </h3>
+
+                    <p>
+                        Learn from trusted and official documentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resource-grid">
+
+                {% for resource in roadmap.resources %}
+
+                    <a
+                        href="{{ resource.url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-card"
+                    >
+
+                        <div class="resource-icon">
+                            {{ resource.icon }}
+                        </div>
+
+                        <div class="resource-name">
+                            {{ resource.name }}
+                        </div>
+
+                        <div class="resource-description">
+                            {{ resource.description }}
+                        </div>
+
+                        <span class="resource-visit">
+                            Visit →
+                        </span>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PROJECTS
+        ================================================== -->
+
+        <div class="bottom-card">
+
+            <div class="bottom-card-header">
+
+                <div class="bottom-card-icon">
+                    📁
+                </div>
+
+                <div>
+
+                    <h3>
+                        Recommended Projects
+                    </h3>
+
+                    <p>
+                        Build real projects to strengthen your portfolio.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% for project in roadmap.projects %}
+
+                <div class="project-item">
+
+                    <div class="project-icon">
+                        {{ project.2 }}
+                    </div>
+
+                    <div class="project-content">
+
+                        <div class="project-name">
+                            {{ project.0 }}
+                        </div>
+
+                        <div class="project-description">
+                            {{ project.1 }}
+                        </div>
+
+                    </div>
+
+                    <div class="arrow">
+                        →
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =================================================
+             INTERVIEW
+        ================================================== -->
+
+        <div class="bottom-card">
+
+            <div class="bottom-card-header">
+
+                <div class="bottom-card-icon">
+                    🎯
+                </div>
+
+                <div>
+
+                    <h3>
+                        Interview Preparation
+                    </h3>
+
+                    <p>
+                        Practice and get interview ready.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="/interview-prep/"
+                class="interview-item"
+                style="text-decoration:none;color:inherit;"
+            >
+
+                <div class="interview-icon">
+                    💻
+                </div>
+
+                <div class="interview-content">
+
+                    <div class="interview-name">
+                        Technical Interview
+                    </div>
+
+                    <div class="interview-description">
+                        Practice technical questions
+                    </div>
+
+                </div>
+
+                <div class="arrow">
+                    →
+                </div>
+
+            </a>
+
+
+            <a
+                href="/interview-prep/"
+                class="interview-item"
+                style="text-decoration:none;color:inherit;"
+            >
+
+                <div class="interview-icon">
+                    👤
+                </div>
+
+                <div class="interview-content">
+
+                    <div class="interview-name">
+                        HR Interview
+                    </div>
+
+                    <div class="interview-description">
+                        Behavioral and situational questions
+                    </div>
+
+                </div>
+
+                <div class="arrow">
+                    →
+                </div>
+
+            </a>
+
+
+            <a
+                href="/interview-prep/"
+                class="interview-item"
+                style="text-decoration:none;color:inherit;"
+            >
+
+                <div class="interview-icon">
+                    📋
+                </div>
+
+                <div class="interview-content">
+
+                    <div class="interview-name">
+                        Project Discussion
+                    </div>
+
+                    <div class="interview-description">
+                        Explain your projects confidently
+                    </div>
+
+                </div>
+
+                <div class="arrow">
+                    →
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

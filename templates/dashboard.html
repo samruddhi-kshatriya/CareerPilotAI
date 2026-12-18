@@ -1,0 +1,1950 @@
+{% extends "base.html" %}
+
+{% block title %}CareerPilot AI | Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ================================
+   DASHBOARD
+   ================================ */
+
+.cp-dashboard {
+    width: 100%;
+    color: white;
+}
+
+.cp-dashboard * {
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   TOPBAR
+   ================================ */
+
+.cp-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.cp-welcome h1 {
+    font-size: 27px;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.cp-welcome p {
+    color: #7f8aa3;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ================================
+   PROFILE AREA
+   ================================ */
+
+.cp-profile-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* ================================
+   NOTIFICATION
+   ================================ */
+
+.cp-notification-wrapper {
+    position: relative;
+}
+
+.cp-notification-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #27304a;
+    border-radius: 10px;
+    background: #0d1428;
+    color: #aeb7c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.2s;
+    position: relative;
+}
+
+.cp-notification-btn:hover {
+    background: #151e36;
+    border-color: #526cff;
+    color: white;
+}
+
+.cp-notification-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9b5cff;
+    top: 6px;
+    right: 6px;
+    border: 2px solid #0d1428;
+}
+
+.cp-notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 330px;
+    background: #0d1428;
+    border: 1px solid #27324e;
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.cp-notification-dropdown.show {
+    display: block;
+}
+
+.cp-notification-header {
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1b2641;
+}
+
+.cp-notification-header h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.cp-mark-read {
+    border: none;
+    background: none;
+    color: #7286ff;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.cp-notification-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #18223a;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cp-notification-item:hover {
+    background: #111a31;
+}
+
+.cp-notification-item:last-child {
+    border-bottom: none;
+}
+
+.cp-notification-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: #18223b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cp-notification-text h4 {
+    margin: 0 0 4px;
+    font-size: 12px;
+    color: white;
+}
+
+.cp-notification-text p {
+    margin: 0;
+    color: #758198;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.cp-no-notifications {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    color: #758198;
+    font-size: 12px;
+}
+
+
+/* ================================
+   PROFILE AVATAR
+   ================================ */
+
+.cp-avatar-wrapper {
+    position: relative;
+}
+
+.cp-avatar-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667cff, #9b5cff);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cp-avatar-btn:hover {
+    box-shadow: 0 0 0 3px rgba(102, 124, 255, 0.18);
+}
+
+
+/* ================================
+   PROFILE DROPDOWN
+   ================================ */
+
+.cp-profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 235px;
+    background: #0d1428;
+    border: 1px solid #27324e;
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.cp-profile-dropdown.show {
+    display: block;
+}
+
+.cp-user-info {
+    padding: 16px;
+    border-bottom: 1px solid #1b2641;
+}
+
+.cp-user-name {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.cp-user-email {
+    color: #758198;
+    font-size: 11px;
+    word-break: break-word;
+}
+
+.cp-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: #9ca7bd;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.cp-profile-link:hover {
+    background: #151e36;
+    color: white;
+}
+
+.cp-logout {
+    border-top: 1px solid #1b2641;
+    color: #e98282;
+}
+
+.cp-logout:hover {
+    color: #ff9a9a;
+    background: rgba(220, 70, 70, 0.08);
+}
+
+
+/* ================================
+   TOP CARDS
+   ================================ */
+
+.cp-cards {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.cp-card {
+    background: #0d1428;
+    border: 1px solid #1b2641;
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.cp-card-title {
+    color: #8d98af;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.cp-score-card {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(90, 100, 255, 0.25),
+            transparent 45%
+        ),
+        #0d1428;
+}
+
+.cp-score {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.cp-score-circle {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #667cff var(--score),
+        #202a45 0
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.cp-score-circle::after {
+    content: "";
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    background: #0d1428;
+    border-radius: 50%;
+}
+
+.cp-score-number {
+    position: relative;
+    z-index: 2;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.cp-score-info h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.cp-score-info p {
+    color: #7f8aa3;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cp-role {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.cp-muted {
+    color: #7f8aa3;
+    font-size: 13px;
+}
+
+.cp-progress {
+    margin-top: 16px;
+    height: 7px;
+    background: #202a40;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.cp-progress span {
+    display: block;
+    height: 100%;
+    width: 68%;
+    background: linear-gradient(
+        90deg,
+        #4f7cff,
+        #9b5cff
+    );
+    border-radius: 20px;
+}
+
+
+/* ================================
+   LOWER GRID
+   ================================ */
+
+.cp-content-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+.cp-large-card {
+    background: #0d1428;
+    border: 1px solid #1b2641;
+    border-radius: 17px;
+    padding: 23px;
+}
+
+.cp-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.cp-card-header h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.cp-view {
+    color: #7286ff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.cp-view:hover {
+    color: #9aa8ff;
+}
+
+
+/* ================================
+   ROADMAP
+   ================================ */
+
+.cp-roadmap-item {
+    display: flex;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #18223a;
+}
+
+.cp-roadmap-item:last-child {
+    border-bottom: none;
+}
+
+.cp-step {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #18213a;
+    color: #8b9aff;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.cp-roadmap-text h3 {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.cp-roadmap-text p {
+    font-size: 12px;
+    color: #758198;
+    margin: 0;
+}
+
+
+/* ================================
+   APPLICATIONS
+   ================================ */
+
+.cp-application {
+    padding: 13px 0;
+    border-bottom: 1px solid #18223a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cp-application:last-child {
+    border-bottom: none;
+}
+
+.cp-company {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.cp-company-icon {
+    width: 35px;
+    height: 35px;
+    background: #18223b;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-company h3 {
+    font-size: 13px;
+    margin: 0;
+}
+
+.cp-company p {
+    font-size: 11px;
+    color: #738097;
+    margin: 3px 0 0;
+}
+
+.cp-status {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #172b2b;
+    color: #54d6a1;
+}
+
+
+/* ================================
+   FLOATING AI ASSISTANT
+   ================================ */
+
+.cp-ai-floating {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 9999;
+}
+
+.cp-ai-bot {
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.cp-ai-bot:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 14px 35px rgba(124, 58, 237, 0.5);
+}
+
+.cp-ai-bot:active {
+    transform: scale(0.95);
+}
+
+
+/* ================================
+   AI CHAT WINDOW
+   ================================ */
+
+.cp-ai-chat-window {
+    position: fixed;
+    right: 28px;
+    bottom: 98px;
+    width: 320px;
+    height: 400px;
+    background: #0f172a;
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    border-radius: 18px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(231, 228, 240, 0.12);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9998;
+}
+
+
+/* ================================
+   AI CHAT HEADER
+   ================================ */
+
+.cp-ai-chat-header {
+    height: 62px;
+    padding: 0 16px;
+    background: #111a31;
+    border-bottom: 1px solid #27324e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cp-ai-chat-header div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cp-ai-chat-header strong {
+    color: white;
+    font-size: 14px;
+}
+
+.cp-ai-chat-header span {
+    color: #758198;
+    font-size: 10px;
+}
+
+.cp-ai-chat-header button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: #1a2540;
+    color: #9ca7bd;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.cp-ai-chat-header button:hover {
+    background: #263252;
+    color: white;
+}
+
+
+/* ================================
+   AI MESSAGES
+   ================================ */
+
+.cp-ai-chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cp-ai-message {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cp-ai-message-bot {
+    align-self: flex-start;
+    background: #18223b;
+    color: #d8deeb;
+}
+
+.cp-ai-message-user {
+    align-self: flex-end;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+    );
+    color: white;
+}
+
+
+/* ================================
+   AI INPUT
+   ================================ */
+
+.cp-ai-chat-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: #111a31;
+    border-top: 1px solid #27324e;
+}
+
+.cp-ai-chat-input input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    border: 1px solid #27324e;
+    border-radius: 9px;
+    background: #01060f;
+    color: white;
+    padding: 0 11px;
+    outline: none;
+    font-size: 12px;
+}
+
+.cp-ai-chat-input input:focus {
+    border-color: #667cff;
+}
+
+.cp-ai-chat-input input::placeholder {
+    color: #65718a;
+}
+
+.cp-ai-chat-input button {
+    width: 40px;
+    height: 38px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+    );
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.cp-ai-chat-input button:hover {
+    opacity: 0.9;
+}
+
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+
+@media (max-width: 1000px) {
+
+    .cp-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cp-score-card {
+        grid-column: span 2;
+    }
+
+    .cp-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .cp-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .cp-score-card {
+        grid-column: span 1;
+    }
+
+    .cp-welcome h1 {
+        font-size: 22px;
+    }
+
+    .cp-notification-dropdown {
+        right: -55px;
+        width: 300px;
+    }
+
+    .cp-score {
+        gap: 15px;
+    }
+
+    .cp-score-circle {
+        width: 85px;
+        height: 85px;
+    }
+
+    .cp-score-circle::after {
+        width: 64px;
+        height: 64px;
+    }
+
+    .cp-score-number {
+        font-size: 20px;
+    }
+
+    .cp-ai-chat-window {
+        right: 15px;
+        bottom: 90px;
+        width: calc(100vw - 30px);
+        max-width: 320px;
+    }
+
+    .cp-ai-floating {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+
+</style>
+
+
+<div class="cp-dashboard">
+
+
+    <!-- ==========================================
+         TOPBAR
+         ========================================== -->
+
+    <div class="cp-topbar">
+
+        <div class="cp-welcome">
+
+            <h1>
+                Good morning, {{ user.first_name }} 👋
+            </h1>
+
+            <p>
+                Here's your career progress at a glance.
+            </p>
+
+        </div>
+
+
+        <div class="cp-profile-area">
+
+
+            <!-- ==================================
+                 NOTIFICATION
+                 ================================== -->
+
+            <div class="cp-notification-wrapper">
+
+                <button
+                    type="button"
+                    class="cp-notification-btn"
+                    id="cpNotificationButton"
+                    aria-label="Notifications"
+                >
+                    🔔
+
+                    <span
+                        class="cp-notification-dot"
+                        id="cpNotificationDot"
+                    ></span>
+
+                </button>
+
+
+                <div
+                    class="cp-notification-dropdown"
+                    id="cpNotificationDropdown"
+                >
+
+                    <div class="cp-notification-header">
+
+                        <h3>
+                            Notifications
+                        </h3>
+
+                        <button
+                            type="button"
+                            class="cp-mark-read"
+                            id="cpMarkRead"
+                        >
+                            Mark all as read
+                        </button>
+
+                    </div>
+
+
+                    <div class="cp-notification-item">
+
+                        <div class="cp-notification-icon">
+                            🎯
+                        </div>
+
+                        <div class="cp-notification-text">
+
+                            <h4>
+                                Interview Preparation
+                            </h4>
+
+                            <p>
+                                Continue your interview practice today.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cp-notification-item">
+
+                        <div class="cp-notification-icon">
+                            📄
+                        </div>
+
+                        <div class="cp-notification-text">
+
+                            <h4>
+                                Resume Reminder
+                            </h4>
+
+                            <p>
+                                Keep your resume updated for better opportunities.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cp-notification-item">
+
+                        <div class="cp-notification-icon">
+                            🚀
+                        </div>
+
+                        <div class="cp-notification-text">
+
+                            <h4>
+                                Career Progress
+                            </h4>
+
+                            <p>
+                                Check your learning roadmap and continue your progress.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="cp-no-notifications"
+                        id="cpNoNotifications"
+                    >
+                        You're all caught up 🎉
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 PROFILE
+                 ================================== -->
+
+            <div class="cp-avatar-wrapper">
+
+                <button
+                    type="button"
+                    class="cp-avatar-btn"
+                    id="cpProfileButton"
+                    aria-label="Profile"
+                >
+
+                    {% if user.first_name and user.last_name %}
+
+                        {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+
+                    {% elif user.first_name %}
+
+                        {{ user.first_name|first|upper }}
+
+                    {% else %}
+
+                        {{ user.email|first|upper }}
+
+                    {% endif %}
+
+                </button>
+
+
+                <div
+                    class="cp-profile-dropdown"
+                    id="cpProfileDropdown"
+                >
+
+                    <div class="cp-user-info">
+
+                        <div class="cp-user-name">
+
+                            {% if user.get_full_name %}
+
+                                {{ user.get_full_name }}
+
+                            {% else %}
+
+                                {{ user.username }}
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="cp-user-email">
+                            {{ user.email }}
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="/profile/"
+                        class="cp-profile-link"
+                    >
+                        👤
+                        <span>Profile</span>
+                    </a>
+
+
+                    <a
+                        href="/settings/"
+                        class="cp-profile-link"
+                    >
+                        ⚙️
+                        <span>Settings</span>
+                    </a>
+
+
+                    <a
+                        href="/logout/"
+                        class="cp-profile-link cp-logout"
+                    >
+                        🚪
+                        <span>Logout</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         TOP CARDS
+         ========================================== -->
+
+    <div class="cp-cards">
+
+
+        <!-- CAREER READINESS -->
+
+        <div class="cp-card cp-score-card">
+
+            <div class="cp-card-title">
+                Career Readiness
+            </div>
+
+            <div class="cp-score">
+
+                <div
+                    class="cp-score-circle"
+                    style="--score: {{ readiness_score }}%;"
+                >
+
+                    <div class="cp-score-number">
+                        {{ readiness_score }}%
+                    </div>
+
+                </div>
+
+
+                <div class="cp-score-info">
+
+                    <h2>
+                        Good Progress
+                    </h2>
+
+                    <p>
+                        Keep improving your skills and
+                        projects to become job ready.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TARGET ROLE -->
+
+        <div class="cp-card">
+
+            <div class="cp-card-title">
+                Target Role
+            </div>
+
+            <div class="cp-role">
+                {{ profile.target_role }}
+            </div>
+
+            <div class="cp-muted">
+                Your current career goal
+            </div>
+
+            <div class="cp-progress">
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <!-- APPLICATIONS -->
+
+        <div class="cp-card">
+
+            <div class="cp-card-title">
+                Applications
+            </div>
+
+            <div class="cp-role">
+                {{ application_count }}
+            </div>
+
+            <div class="cp-muted">
+                Active applications
+            </div>
+
+            <div class="cp-progress">
+                <span style="width: 45%;"></span>
+            </div>
+
+        </div>
+    </div>
+    
+
+
+    <!-- ==========================================
+         LOWER CONTENT
+         ========================================== -->
+
+    <div class="cp-content-grid">
+
+
+        <!-- ======================================
+             LEARNING ROADMAP
+             ====================================== -->
+
+        <div class="cp-large-card">
+
+            <div class="cp-card-header">
+
+                <h2>
+                    Your Learning Roadmap
+                </h2>
+
+                <a
+                    href="/learning-roadmap/"
+                    class="cp-view"
+                >
+                    View roadmap →
+                </a>
+
+            </div>
+
+
+                    {% if roadmap_stages %}
+
+            {% for stage in roadmap_stages %}
+
+                <div class="cp-roadmap-item">
+
+                    <div class="cp-step">
+                        {{ forloop.counter }}
+                    </div>
+
+                    <div class="cp-roadmap-text">
+
+                        <h3>
+                            {{ stage.title }}
+                        </h3>
+
+                        <p>
+                            {{ stage.description }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="cp-roadmap-item">
+
+                <div class="cp-step">
+                    1
+                </div>
+
+                <div class="cp-roadmap-text">
+
+                    <h3>
+                        Your Learning Roadmap
+                    </h3>
+
+                    <p>
+                        Generate your personalized roadmap to see your learning stages.
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+     </div>
+
+
+        <!-- ======================================
+             RECENT APPLICATIONS
+             ====================================== -->
+
+        <div class="cp-large-card">
+
+            <div class="cp-card-header">
+
+                <h2>
+                    Recent Applications
+                </h2>
+
+                <a
+                    href="/applications/"
+                    class="cp-view"
+                >
+                    View all →
+                </a>
+
+            </div>
+
+
+                {% if recent_applications %}
+
+        {% for application in recent_applications %}
+
+            <div class="cp-application">
+
+                <div class="cp-company">
+
+                    <div class="cp-company-icon">
+                        💼
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            {{ application.job.title }}
+                        </h3>
+
+                        <p>
+                            {{ application.job.company }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span class="cp-status">
+                    Applied
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="cp-application">
+
+            <div class="cp-company">
+
+                <div class="cp-company-icon">
+                    💼
+                </div>
+
+                <div>
+
+                    <h3>
+                        No applications yet
+                    </h3>
+
+                    <p>
+                        Apply to jobs from Job Explorer.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="cp-status">
+                None
+            </span>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+    <!-- ==========================================
+         FLOATING AI ASSISTANT
+         ========================================== -->
+
+    <div class="cp-ai-floating">
+
+        <button
+            type="button"
+            class="cp-ai-bot"
+            id="cpAIBot"
+            aria-label="Open CareerPilot AI"
+        >
+            🤖
+        </button>
+
+    </div>
+
+
+    <!-- ==========================================
+         AI CHAT WINDOW
+         ========================================== -->
+
+    <div
+        class="cp-ai-chat-window"
+        id="cpAIChatWindow"
+    >
+
+        <div class="cp-ai-chat-header">
+
+            <div>
+
+                <strong>
+                    CareerPilot AI
+                </strong>
+
+                <span>
+                    Your career assistant
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                id="cpAIChatClose"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            class="cp-ai-chat-messages"
+            id="cpAIChatMessages"
+        >
+
+            <div class="cp-ai-message cp-ai-message-bot">
+
+                Hi! 👋 I'm CareerPilot AI.
+                <br>
+                How can I help you with your career today?
+
+            </div>
+
+        </div>
+
+
+        <div class="cp-ai-chat-input">
+
+            <input
+                type="text"
+                id="cpAIChatInput"
+                placeholder="Ask CareerPilot AI..."
+                autocomplete="off"
+            >
+
+            <button
+                type="button"
+                id="cpAIChatSend"
+            >
+                ➤
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* ==========================================
+       AI CHAT
+       ========================================== */
+
+    const cpAIBot =
+        document.getElementById("cpAIBot");
+
+    const cpAIChatWindow =
+        document.getElementById("cpAIChatWindow");
+
+    const cpAIChatClose =
+        document.getElementById("cpAIChatClose");
+
+    const cpAIChatInput =
+        document.getElementById("cpAIChatInput");
+
+    const cpAIChatSend =
+        document.getElementById("cpAIChatSend");
+
+    const cpAIChatMessages =
+        document.getElementById("cpAIChatMessages");
+
+
+    /* OPEN / CLOSE AI */
+
+    if (cpAIBot && cpAIChatWindow) {
+
+        cpAIBot.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    cpAIChatWindow.style.display === "none" ||
+                    cpAIChatWindow.style.display === ""
+                ) {
+
+                    cpAIChatWindow.style.display = "flex";
+
+                    if (cpAIChatInput) {
+                        cpAIChatInput.focus();
+                    }
+
+                } else {
+
+                    cpAIChatWindow.style.display = "none";
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* CLOSE BUTTON */
+
+    if (cpAIChatClose && cpAIChatWindow) {
+
+        cpAIChatClose.addEventListener(
+            "click",
+            function () {
+
+                cpAIChatWindow.style.display = "none";
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       CSRF COOKIE
+       ========================================== */
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie && document.cookie !== "") {
+
+            const cookies =
+                document.cookie.split(";");
+
+            for (let cookie of cookies) {
+
+                cookie = cookie.trim();
+
+                if (
+                    cookie.startsWith(name + "=")
+                ) {
+
+                    cookieValue =
+                        decodeURIComponent(
+                            cookie.substring(
+                                name.length + 1
+                            )
+                        );
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+        return cookieValue;
+
+    }
+
+
+    /* ==========================================
+       ADD CHAT MESSAGE
+       ========================================== */
+
+    function addChatMessage(
+        message,
+        type
+    ) {
+
+        const messageDiv =
+            document.createElement("div");
+
+        messageDiv.className =
+            "cp-ai-message " +
+            (
+                type === "user"
+                    ? "cp-ai-message-user"
+                    : "cp-ai-message-bot"
+            );
+
+        messageDiv.textContent = message;
+
+        cpAIChatMessages.appendChild(
+            messageDiv
+        );
+
+        cpAIChatMessages.scrollTop =
+            cpAIChatMessages.scrollHeight;
+
+    }
+
+
+    /* ==========================================
+       SEND AI MESSAGE
+       ========================================== */
+
+    async function sendAIMessage() {
+
+        const question =
+            cpAIChatInput.value.trim();
+
+        if (!question) {
+            return;
+        }
+
+
+        /* Show user message */
+
+        addChatMessage(
+            question,
+            "user"
+        );
+
+
+        /* Clear input */
+
+        cpAIChatInput.value = "";
+
+
+        /* Disable button */
+
+        cpAIChatSend.disabled = true;
+
+        cpAIChatInput.disabled = true;
+
+
+        /* Temporary thinking message */
+
+        const thinkingMessage =
+            document.createElement("div");
+
+        thinkingMessage.className =
+            "cp-ai-message cp-ai-message-bot";
+
+        thinkingMessage.textContent =
+            "Thinking...";
+
+        cpAIChatMessages.appendChild(
+            thinkingMessage
+        );
+
+        cpAIChatMessages.scrollTop =
+            cpAIChatMessages.scrollHeight;
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/ai-assistant/",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            "X-CSRFToken":
+                                getCookie("csrftoken")
+                        },
+
+                        body: JSON.stringify({
+                            question: question
+                        })
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            /* Remove Thinking... */
+
+            thinkingMessage.remove();
+
+
+            /* Show AI response */
+
+            if (data.response) {
+
+                addChatMessage(
+                    data.response,
+                    "bot"
+                );
+
+            } else {
+
+                addChatMessage(
+                    "Sorry, I could not generate a response.",
+                    "bot"
+                );
+
+            }
+
+
+        } catch (error) {
+
+            console.error(
+                "AI Assistant Error:",
+                error
+            );
+
+
+            thinkingMessage.remove();
+
+
+            addChatMessage(
+                "Something went wrong. Please try again.",
+                "bot"
+            );
+
+        } finally {
+
+            cpAIChatSend.disabled = false;
+
+            cpAIChatInput.disabled = false;
+
+            cpAIChatInput.focus();
+
+        }
+
+    }
+
+
+    /* SEND BUTTON */
+
+    if (cpAIChatSend) {
+
+        cpAIChatSend.addEventListener(
+            "click",
+            sendAIMessage
+        );
+
+    }
+
+
+    /* ENTER KEY */
+
+    if (cpAIChatInput) {
+
+        cpAIChatInput.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey
+                ) {
+
+                    event.preventDefault();
+
+                    sendAIMessage();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       NOTIFICATIONS
+       ========================================== */
+
+    const cpNotificationButton =
+        document.getElementById(
+            "cpNotificationButton"
+        );
+
+    const cpNotificationDropdown =
+        document.getElementById(
+            "cpNotificationDropdown"
+        );
+
+    const cpNotificationDot =
+        document.getElementById(
+            "cpNotificationDot"
+        );
+
+    const cpMarkRead =
+        document.getElementById(
+            "cpMarkRead"
+        );
+
+    const cpNotificationItems =
+        document.querySelectorAll(
+            ".cp-notification-item"
+        );
+
+    const cpNoNotifications =
+        document.getElementById(
+            "cpNoNotifications"
+        );
+
+
+    /* OPEN NOTIFICATIONS */
+
+    if (
+        cpNotificationButton &&
+        cpNotificationDropdown
+    ) {
+
+        cpNotificationButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+                cpNotificationDropdown
+                    .classList
+                    .toggle("show");
+
+
+                if (cpProfileDropdown) {
+
+                    cpProfileDropdown
+                        .classList
+                        .remove("show");
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       PROFILE
+       ========================================== */
+
+    const cpProfileButton =
+        document.getElementById(
+            "cpProfileButton"
+        );
+
+    const cpProfileDropdown =
+        document.getElementById(
+            "cpProfileDropdown"
+        );
+
+
+    /* OPEN PROFILE */
+
+    if (
+        cpProfileButton &&
+        cpProfileDropdown
+    ) {
+
+        cpProfileButton.addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+                cpProfileDropdown
+                    .classList
+                    .toggle("show");
+
+
+                if (cpNotificationDropdown) {
+
+                    cpNotificationDropdown
+                        .classList
+                        .remove("show");
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       CLOSE DROPDOWNS
+       ========================================== */
+
+    document.addEventListener(
+        "click",
+        function (event) {
+
+
+            if (
+                cpNotificationDropdown &&
+                cpNotificationButton &&
+                !cpNotificationDropdown.contains(
+                    event.target
+                ) &&
+                !cpNotificationButton.contains(
+                    event.target
+                )
+            ) {
+
+                cpNotificationDropdown
+                    .classList
+                    .remove("show");
+
+            }
+
+
+            if (
+                cpProfileDropdown &&
+                cpProfileButton &&
+                !cpProfileDropdown.contains(
+                    event.target
+                ) &&
+                !cpProfileButton.contains(
+                    event.target
+                )
+            ) {
+
+                cpProfileDropdown
+                    .classList
+                    .remove("show");
+
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       MARK NOTIFICATIONS AS READ
+       ========================================== */
+
+    if (cpMarkRead) {
+
+        cpMarkRead.addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+
+                cpNotificationItems.forEach(
+                    function (item) {
+
+                        item.style.display =
+                            "none";
+
+                    }
+                );
+
+
+                if (cpNotificationDot) {
+
+                    cpNotificationDot.style.display =
+                        "none";
+
+                }
+
+
+                if (cpNoNotifications) {
+
+                    cpNoNotifications.style.display =
+                        "block";
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* ==========================================
+       INDIVIDUAL NOTIFICATION
+       ========================================== */
+
+    cpNotificationItems.forEach(
+        function (item) {
+
+            item.addEventListener(
+                "click",
+                function () {
+
+                    item.style.background =
+                        "#111a31";
+
+                    item.style.opacity =
+                        "0.65";
+
+                }
+            );
+
+        }
+    );
+
+
+});
+
+</script>
+
+{% endblock %}

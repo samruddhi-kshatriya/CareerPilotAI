@@ -1,0 +1,654 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Interview Prep | CareerPilot AI
+
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    body {
+
+        background: #0b1020;
+
+        color: #ffffff;
+
+    }
+
+    .main {
+
+        margin-left: 250px;
+
+        padding: 40px 45px;
+
+    }
+
+    /* HEADER */
+
+    .interview-header {
+
+        margin-bottom: 30px;
+
+    }
+
+    .interview-header h1 {
+
+        font-size: 32px;
+
+        margin-bottom: 8px;
+
+    }
+
+    .interview-header p {
+
+        color: #8f9ab8;
+
+        font-size: 14px;
+
+    }
+
+    /* HERO CARD */
+
+    .interview-hero {
+
+        background: linear-gradient(
+
+            135deg,
+
+            #151d38,
+
+            #10172c
+
+        );
+
+        border: 1px solid #263352;
+
+        border-radius: 18px;
+
+        padding: 30px;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 25px;
+
+    }
+
+    .hero-content {
+
+        max-width: 650px;
+
+    }
+
+    .hero-content h2 {
+
+        font-size: 24px;
+
+        margin-bottom: 10px;
+
+    }
+
+    .hero-content p {
+
+        color: #9ca7bd;
+
+        line-height: 1.6;
+
+        font-size: 14px;
+
+    }
+
+    .hero-icon {
+
+        width: 80px;
+
+        height: 80px;
+
+        border-radius: 20px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background: linear-gradient(
+
+            135deg,
+
+            #4f7cff,
+
+            #8b5cf6
+
+        );
+
+        font-size: 38px;
+
+    }
+
+    /* SETUP CARD */
+
+    .setup-card {
+
+        background: #10172a;
+
+        border: 1px solid #1f2a47;
+
+        border-radius: 18px;
+
+        padding: 28px;
+
+        margin-bottom: 25px;
+
+    }
+
+    .setup-card h3 {
+
+        font-size: 20px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .form-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 20px;
+
+    }
+
+    .form-group {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 8px;
+
+    }
+
+    .form-group label {
+
+        color: #aeb8cf;
+
+        font-size: 13px;
+
+    }
+
+    .form-group select {
+
+        background: #0b1020;
+
+        color: white;
+
+        border: 1px solid #283452;
+
+        border-radius: 10px;
+
+        padding: 13px 14px;
+
+        font-size: 14px;
+
+        outline: none;
+
+    }
+
+    .form-group select:focus {
+
+        border-color: #667cff;
+
+    }
+
+    /* START BUTTON */
+
+    .start-section {
+
+        margin-top: 25px;
+
+        display: flex;
+
+        justify-content: flex-end;
+
+    }
+
+    .start-btn {
+
+        border: none;
+
+        border-radius: 10px;
+
+        padding: 13px 24px;
+
+        background: linear-gradient(
+
+            135deg,
+
+            #4f7cff,
+
+            #8b5cf6
+
+        );
+
+        color: white;
+
+        font-size: 14px;
+
+        font-weight: bold;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+
+    }
+
+    .start-btn:hover {
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 8px 25px rgba(79, 124, 255, 0.25);
+
+    }
+
+    /* FEATURE CARDS */
+
+    .section-heading {
+
+        font-size: 20px;
+
+        margin-bottom: 18px;
+
+    }
+
+    .feature-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 18px;
+
+    }
+
+    .feature-card {
+
+        background: #10172a;
+
+        border: 1px solid #1f2a47;
+
+        border-radius: 16px;
+
+        padding: 22px;
+
+        transition: 0.2s;
+
+    }
+
+    .feature-card:hover {
+
+        transform: translateY(-3px);
+
+        border-color: #34446d;
+
+    }
+
+    .feature-icon {
+
+        font-size: 25px;
+
+        margin-bottom: 14px;
+
+    }
+
+    .feature-card h3 {
+
+        font-size: 16px;
+
+        margin-bottom: 8px;
+
+    }
+
+    .feature-card p {
+
+        color: #8f9ab8;
+
+        font-size: 13px;
+
+        line-height: 1.6;
+
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+        .main {
+
+            margin-left: 250px;
+
+            padding: 30px;
+
+        }
+
+        .feature-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+        .form-grid {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+    @media (max-width: 700px) {
+
+        .main {
+
+            margin-left: 70px;
+
+            padding: 25px 20px;
+
+        }
+
+        .interview-header h1 {
+
+            font-size: 27px;
+
+        }
+
+        .interview-hero {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 20px;
+
+        }
+
+        .hero-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            font-size: 28px;
+
+        }
+
+        .start-section {
+
+            justify-content: stretch;
+
+        }
+
+        .start-btn {
+
+            width: 100%;
+
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="interview-header">
+
+    <h1>Interview Prep 🎯</h1>
+
+    <p>
+
+        Practice interviews, improve your answers, and prepare for your target career.
+
+    </p>
+
+</div>
+
+
+
+<!-- HERO -->
+
+<div class="interview-hero">
+
+    <div class="hero-content">
+
+        <h2>Ready for your next interview?</h2>
+
+        <p>
+
+            Practice technical and HR questions based on your target role.
+
+            Build confidence, identify weak areas, and improve your interview performance.
+
+        </p>
+
+    </div>
+
+    <div class="hero-icon">
+
+        🎯
+
+    </div>
+
+</div>
+
+
+
+<!-- INTERVIEW SETUP -->
+
+<div class="setup-card">
+
+    <h3>Start an Interview</h3>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>Target Role</label>
+
+            <select id="targetRole">
+
+                <option value="software-engineer">
+                    Software Engineer
+                </option>
+
+                <option value="python-developer">
+                    Python Developer
+                </option>
+
+                <option value="frontend-developer">
+                    Frontend Developer
+                </option>
+
+                <option value="data-analyst">
+                    Data Analyst
+                </option>
+
+                <option value="devops-engineer">
+                    DevOps Engineer
+                </option>
+
+                <option value="ai-ml-engineer">
+                    AI/ML Engineer
+                </option>
+
+                <option value="full-stack-developer">
+                    Full Stack Developer
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+            <label>Interview Type</label>
+
+            <select id="interviewType">
+
+                <option value="technical">Technical</option>
+
+                <option value="hr">HR</option>
+
+                <option value="mixed">Mixed</option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+            <label>Difficulty</label>
+
+            <select id="difficulty">
+
+                <option value="beginner">Beginner</option>
+
+                <option value="intermediate">Intermediate</option>
+
+                <option value="advanced">Advanced</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="start-section">
+
+        <button
+            type="button"
+            class="start-btn"
+            onclick="startInterview()"
+        >
+            🚀 Start Interview
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- FEATURES -->
+
+<h2 class="section-heading">
+
+    Interview Preparation
+
+</h2>
+
+
+
+<div class="feature-grid">
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+
+            💻
+
+        </div>
+
+        <h3>Technical Practice</h3>
+
+        <p>
+
+            Practice programming, DSA, database, backend,
+
+            and other technical interview questions.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+
+            🧑‍💼
+
+        </div>
+
+        <h3>HR Preparation</h3>
+
+        <p>
+
+            Prepare for common HR questions and improve
+
+            the way you communicate your experience.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+
+            📊
+
+        </div>
+
+        <h3>Performance Tracking</h3>
+
+        <p>
+
+            Track your interview performance and identify
+
+            topics that need more practice.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function startInterview() {
+
+    const role = document.getElementById("targetRole").value;
+
+    const type = document.getElementById("interviewType").value;
+
+    const difficulty = document.getElementById("difficulty").value;
+
+    window.location.href =
+        `/interview-session/?role=${role}&type=${type}&difficulty=${difficulty}`;
+
+}
+
+</script>
+
+{% endblock %}

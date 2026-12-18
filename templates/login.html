@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CareerPilot AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(79, 70, 229, 0.25),
+                    transparent 30%
+                ),
+                #07142f;
+
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            padding: 25px;
+        }
+
+        /* LOGO */
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 10px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(
+                135deg,
+                #3b82f6,
+                #8b5cf6
+            );
+
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .logo p {
+            margin-top: 6px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: rgba(13, 29, 59, 0.95);
+
+            border: 1px solid #263d65;
+
+            border-radius: 18px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h2 {
+            font-size: 25px;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #dbeafe;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border-radius: 9px;
+
+            border: 1px solid #344b70;
+
+            background: #091a36;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #4f8cff;
+
+            box-shadow:
+                0 0 0 3px rgba(79, 140, 255, 0.12);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: linear-gradient(
+                135deg,
+                #4f46e5,
+                #2563eb
+            );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px rgba(37, 99, 235, 0.25);
+
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            opacity: 0.92;
+
+            transform: translateY(-1px);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+        /* REGISTER */
+
+        .register-text {
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+        .register-text a {
+            color: #60a5fa;
+
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            color: white;
+        }
+
+        /* BACK */
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🚀
+            </div>
+
+            <h1>
+                CareerPilot <span>AI</span>
+            </h1>
+
+            <p>
+                Learn • Build • Prove • Apply • Grow
+            </p>
+
+        </div>
+
+
+        <!-- LOGIN CARD -->
+
+        <div class="card">
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p class="subtitle">
+                Login to continue your career journey.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    id="loginButton"
+                >
+                    Login →
+                </button>
+
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="/register/">
+                    Create one
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BACK TO HOME -->
+
+        <a href="/" class="back">
+            ← Back to CareerPilot AI
+        </a>
+
+
+    </div>
+
+
+</body>
+  <script>
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        loginButton.disabled = true;
+        loginButton.innerText = "Logging in...";
+
+        try {
+
+            const response = await fetch("/api/users/login/", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                alert("✅ Login successful!");
+
+                window.location.href = "/dashboard/";
+
+            } else {
+
+                alert("❌ " + data.error);
+
+            }
+
+        } catch (error) {
+
+            alert("❌ Something went wrong. Please try again.");
+
+        }
+
+        loginButton.disabled = false;
+        loginButton.innerText = "Login →";
+
+    });
+
+</script>
+
+</body>
+
+</html>

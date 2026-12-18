@@ -1,0 +1,6 @@
+Django
+google-genai
+python-dotenv
+pypdf
+gunicorn
+whitenoise

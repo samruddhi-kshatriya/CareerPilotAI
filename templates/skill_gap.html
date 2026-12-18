@@ -1,0 +1,436 @@
+{% extends "base.html" %}
+
+{% block title %}
+Skill Gap | CareerPilot AI
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    /* SKILL GAP PAGE */
+
+    .skill-gap-page {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .back {
+        display: inline-block;
+        color: #8291b5;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 25px;
+        transition: 0.2s;
+    }
+
+    .back:hover {
+        color: white;
+    }
+
+    .header {
+        margin-bottom: 35px;
+    }
+
+    .header h1 {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .header p {
+        color: #8997b7;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+
+    /* TARGET CARD */
+
+    .target-card {
+        background: linear-gradient(
+            135deg,
+            #111a36,
+            #151b3e
+        );
+
+        border: 1px solid #273458;
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .target-label {
+        color: #7e8daf;
+        font-size: 13px;
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .target-role {
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+
+    /* SKILL GRID */
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .card {
+        background: #0e162b;
+        border: 1px solid #202d4c;
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+
+    /* SKILLS */
+
+    .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .skill {
+        padding: 9px 13px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .matched {
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #4ade80;
+    }
+
+    .missing {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: #ff6b6b;
+    }
+
+
+    /* PROGRESS */
+
+    .progress-card {
+        margin-top: 22px;
+        background: #0e162b;
+        border: 1px solid #202d4c;
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .percentage {
+        color: #6d8cff;
+        font-weight: 700;
+    }
+
+    .progress-bar {
+        height: 10px;
+        background: #202a45;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            #4c8dff,
+            #8b5cf6
+        );
+        border-radius: 10px;
+    }
+
+
+    /* LEARNING */
+
+    .learning {
+        margin-top: 22px;
+        background: linear-gradient(
+            135deg,
+            #151c42,
+            #171b38
+        );
+
+        border: 1px solid #303b69;
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .learning h2 {
+        margin-bottom: 10px;
+    }
+
+    .learning p {
+        color: #8997b7;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .learn-btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border-radius: 9px;
+        text-decoration: none;
+        color: white;
+
+        background: linear-gradient(
+            135deg,
+            #4b7cff,
+            #8257ff
+        );
+
+        transition: 0.2s;
+    }
+
+    .learn-btn:hover {
+        transform: translateY(-2px);
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+
+        .grid {
+            grid-template-columns: 1fr;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .target-role {
+            font-size: 21px;
+        }
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="skill-gap-page">
+
+    <!-- BACK -->
+
+    <a href="/dashboard/" class="back">
+                ← Back to Dashboard
+    </a>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Skill Gap Analysis 🧩
+        </h1>
+
+        <p>
+            Understand your current skills and discover what you need
+            to learn for your target career.
+        </p>
+
+    </div>
+
+
+    <!-- TARGET ROLE -->
+
+    <div class="target-card">
+
+        <div class="target-label">
+            YOUR TARGET ROLE
+        </div>
+
+        <div class="target-role">
+
+            {% if profile.target_role %}
+                {{ profile.target_role|title }}
+            {% else %}
+                Target role not set
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="grid">
+
+
+        <!-- YOUR SKILLS -->
+
+        <div class="card">
+
+            <h2>
+                ✅ Your Skills
+            </h2>
+
+            <div class="skill-list">
+
+                {% if user_skills %}
+
+                    {% for skill in user_skills %}
+
+                        <span class="skill matched">
+                            ✓ {{ skill|title }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <span class="skill">
+                        No skills added yet
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- MISSING SKILLS -->
+
+        <div class="card">
+
+            <h2>
+                ⚠ Skills to Develop
+            </h2>
+
+            <div class="skill-list">
+
+                {% if missing_skills %}
+
+                    {% for skill in missing_skills %}
+
+                        <span class="skill missing">
+                            ⚠ {{ skill|title }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <span class="skill matched">
+                        ✓ No major skill gaps detected
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- SKILL COVERAGE -->
+
+    <div class="progress-card">
+
+        <div class="progress-header">
+
+            <strong>
+                Skill Coverage
+            </strong>
+
+            <span class="percentage">
+                {{ skill_coverage }}%
+            </span>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                style="width: {{ skill_coverage }}%;">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LEARNING RECOMMENDATION -->
+
+    <div class="learning">
+
+        <h2>
+            🚀 Recommended Next Step
+        </h2>
+
+        <p>
+
+            {% if missing_skills %}
+
+                Strengthen your skills by learning
+
+                {% for skill in missing_skills %}
+
+                    {{ skill|title }}{% if not forloop.last %}, {% endif %}
+
+                {% endfor %}.
+
+                These skills can improve your readiness for
+
+                {% if profile.target_role %}
+                    {{ profile.target_role|title }}
+                {% else %}
+                    your target role
+                {% endif %}
+
+                roles.
+
+            {% else %}
+
+                Your current skills cover the identified requirements.
+                Continue building projects and practical experience.
+
+            {% endif %}
+
+        </p>
+
+
+        <a
+            href="/learning-roadmap/"
+            class="learn-btn">
+
+            View Learning Roadmap →
+
+        </a>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

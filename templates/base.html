@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CareerPilot AI{% endblock %}</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #070b18;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #0c1224;
+            border-right: 1px solid #1b2540;
+            padding: 25px 18px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4f7cff, #8b5cf6);
+            font-size: 19px;
+        }
+
+        .section-title {
+            color: #68738d;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 22px 10px 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
+            margin: 4px 0;
+            border-radius: 10px;
+            color: #9ca7bd;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #151e36;
+            color: white;
+        }
+
+        .nav-item.active {
+            border-left: 3px solid #667cff;
+        }
+
+        .bottom-nav {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px 35px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 20px 10px;
+            }
+
+            .logo span,
+            .section-title,
+            .nav-item span {
+                display: none;
+            }
+
+            .nav-item {
+                justify-content: center;
+            }
+
+            .bottom-nav {
+                left: 10px;
+                right: 10px;
+            }
+
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">🚀</div>
+
+            <span>CareerPilot AI</span>
+
+        </div>
+
+
+        <div class="section-title">
+            Workspace
+        </div>
+
+
+        <a href="/dashboard/"
+        class="nav-item {% if request.path == '/dashboard/' %}active{% endif %}">
+            📊 <span>Dashboard</span>
+        </a>
+
+        <a href="/jobs/"
+        class="nav-item {% if request.path == '/jobs/' %}active{% endif %}">
+            🔎 <span>Job Explorer</span>
+        </a>
+
+        <a href="/skill-gap/"
+        class="nav-item {% if request.path == '/skill-gap/' %}active{% endif %}">
+            🧩 <span>Skill Gap</span>
+        </a>
+
+        <a href="/applications/"
+        class="nav-item {% if request.path == '/applications/' %}active{% endif %}">
+            🟨 <span>Applications</span>
+        </a>
+
+
+        <div class="section-title">
+            Career Growth
+        </div>
+
+
+        <a href="/resume/" class="nav-item">
+            📄 <span>Resume</span>
+        </a>
+
+
+        <a href="/learning-roadmap/"
+            class="nav-item {% if request.path == '/learning-roadmap/' %}active{% endif %}">
+        🗺️ <span>Learning Roadmap</span>
+        </a>
+
+
+        <a href="/interview-prep/" class="nav-item {% if request.path == '/interview-prep/' %}active{% endif %}">
+            🎯 <span>Interview Prep</span>
+        </a>
+
+
+        <div class="bottom-nav">
+
+            <a href="/settings/" class="nav-item">
+                ⚙️ <span>Settings</span>
+            </a>
+
+
+            <a href="/" class="nav-item">
+                ↩️ <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- PAGE CONTENT -->
+
+    <main class="main">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+{% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

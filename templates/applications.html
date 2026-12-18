@@ -1,0 +1,469 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Applications | CareerPilot AI
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    /* =========================
+       APPLICATIONS PAGE
+       ========================= */
+
+    body {
+        background: #0b1020;
+        color: #ffffff;
+        min-height: 100vh;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .main {
+        margin-left: 250px;
+        padding: 45px;
+    }
+
+
+    .header {
+        margin-bottom: 30px;
+    }
+
+
+    .header h1 {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+
+    .header p {
+        color: #8f9ab8;
+        font-size: 14px;
+    }
+
+
+    /* =========================
+       SUMMARY
+       ========================= */
+
+    .summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+
+    .summary-card {
+        background: #11182d;
+        border: 1px solid #202a45;
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+
+    .summary-card .label {
+        color: #8f9ab8;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+
+    .summary-card .number {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+
+    /* =========================
+       APPLICATION CARDS
+       ========================= */
+
+    .applications {
+        display: grid;
+        gap: 18px;
+    }
+
+
+    .application-card {
+        background: #11182d;
+        border: 1px solid #202a45;
+        border-radius: 16px;
+        padding: 25px;
+        transition: 0.2s;
+    }
+
+
+    .application-card:hover {
+        border-color: #4058a8;
+        transform: translateY(-2px);
+    }
+
+
+    .application-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+
+    .job-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+
+    .company {
+        color: #8f9ab8;
+        font-size: 14px;
+    }
+
+
+    /* =========================
+       STATUS
+       ========================= */
+
+    .status {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+
+        background: rgba(76, 111, 255, 0.15);
+        border: 1px solid rgba(76, 111, 255, 0.35);
+
+        color: #8da0ff;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+
+    .status.applied {
+        background: rgba(234, 179, 8, 0.15);
+        border-color: rgba(234, 179, 8, 0.35);
+        color: #facc15;
+    }
+
+
+    .status.shortlisted {
+        background: rgba(59, 130, 246, 0.15);
+        border-color: rgba(59, 130, 246, 0.35);
+        color: #60a5fa;
+    }
+
+
+    .status.interview {
+        background: rgba(139, 92, 246, 0.15);
+        border-color: rgba(139, 92, 246, 0.35);
+        color: #a78bfa;
+    }
+
+
+    .status.rejected {
+        background: rgba(239, 68, 68, 0.15);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #f87171;
+    }
+
+
+    .status.selected {
+        background: rgba(34, 197, 94, 0.15);
+        border-color: rgba(34, 197, 94, 0.35);
+        color: #4ade80;
+    }
+
+
+    /* =========================
+       APPLICATION INFORMATION
+       ========================= */
+
+    .application-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+
+        margin-top: 22px;
+        padding-top: 18px;
+
+        border-top: 1px solid #202a45;
+
+        color: #9da8c2;
+        font-size: 13px;
+    }
+
+
+    .notes {
+        margin-top: 15px;
+
+        color: #8f9ab8;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* =========================
+       EMPTY STATE
+       ========================= */
+
+    .empty-state {
+        background: #11182d;
+        border: 1px solid #202a45;
+        border-radius: 16px;
+
+        padding: 60px 30px;
+
+        text-align: center;
+    }
+
+
+    .empty-icon {
+        font-size: 45px;
+        margin-bottom: 18px;
+    }
+
+
+    .empty-state h2 {
+        margin-bottom: 10px;
+    }
+
+
+    .empty-state p {
+        color: #8f9ab8;
+        font-size: 14px;
+    }
+
+
+    /* =========================
+       RESPONSIVE
+       ========================= */
+
+    @media (max-width: 900px) {
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+
+        .summary {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        /*
+           Sidebar responsive behavior
+           comes from base.html.
+        */
+
+        .main {
+            margin-left: 70px;
+            padding: 25px;
+        }
+
+
+        .application-top {
+            flex-direction: column;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     APPLICATIONS HEADER
+     ========================= -->
+
+<div class="header">
+
+    <h1>
+        My Applications 📄
+    </h1>
+
+    <p>
+        Track and manage your job applications in one place.
+    </p>
+
+</div>
+
+
+<!-- =========================
+     SUMMARY
+     ========================= -->
+
+<div class="summary">
+
+
+    <div class="summary-card">
+
+        <div class="label">
+            Total Applications
+        </div>
+
+        <div class="number">
+            {{ applications|length }}
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="label">
+            Active Applications
+        </div>
+
+        <div class="number">
+            {{ applications|length }}
+        </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <div class="label">
+            Career Tracking
+        </div>
+
+        <div class="number">
+            Active
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     APPLICATIONS
+     ========================= -->
+
+{% if applications %}
+
+
+<div class="applications">
+
+
+    {% for application in applications %}
+
+
+    <div class="application-card">
+
+
+        <div class="application-top">
+
+
+            <div>
+
+                <div class="job-title">
+                    {{ application.job.title }}
+                </div>
+
+
+                <div class="company">
+                    {{ application.job.company }}
+                </div>
+
+            </div>
+
+
+            <div class="status {{ application.status }}">
+
+                {{ application.get_status_display }}
+
+            </div>
+
+
+        </div>
+
+
+        <div class="application-info">
+
+
+            <span>
+                📍 {{ application.job.location }}
+            </span>
+
+
+            <span>
+                💼 {{ application.job.job_type }}
+            </span>
+
+
+            <span>
+                📅 {{ application.applied_date|date:"d M Y" }}
+            </span>
+
+
+        </div>
+
+
+        {% if application.notes %}
+
+        <div class="notes">
+
+            📝 {{ application.notes }}
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    {% endfor %}
+
+
+</div>
+
+
+{% else %}
+
+
+<!-- =========================
+     EMPTY STATE
+     ========================= -->
+
+<div class="empty-state">
+
+
+    <div class="empty-icon">
+        📭
+    </div>
+
+
+    <h2>
+        No Applications Yet
+    </h2>
+
+
+    <p>
+        Start exploring jobs and apply to opportunities
+        that match your career goals.
+    </p>
+
+
+</div>
+
+
+{% endif %}
+
+
+{% endblock %}

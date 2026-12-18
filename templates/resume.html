@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analyzer | CareerPilot AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #667cff;
+        }
+
+        .back {
+            color: #aeb8d0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #8fa2c7;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #121a2f;
+            border: 1px solid #25304d;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .role {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8da0ff;
+        }
+
+        .info-item {
+            margin-bottom: 18px;
+        }
+
+        .label {
+            color: #7f8dab;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .value {
+            color: #e8ecf7;
+            line-height: 1.6;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill {
+            background: rgba(102, 124, 255, 0.12);
+            border: 1px solid rgba(102, 124, 255, 0.3);
+            color: #9daeff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .score-card {
+            margin-top: 20px;
+        }
+
+        .score {
+            font-size: 42px;
+            font-weight: 700;
+            color: #667cff;
+        }
+
+        .score-text {
+            color: #8fa2c7;
+            margin-top: 8px;
+        }
+
+        .suggestion {
+            margin-top: 12px;
+            padding: 14px;
+            background: #1b2641;
+            border-radius: 10px;
+            color: #cbd5ee;
+            line-height: 1.5;
+        }
+
+        /* Resume Upload */
+
+        .resume-upload-info {
+            color: #8fa2c7;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .resume-upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .resume-upload-form input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            background: #0b1020;
+            border: 1px solid #25304d;
+            border-radius: 10px;
+            color: #cbd5ee;
+            font-size: 14px;
+        }
+
+        .resume-upload-form input[type="file"]::file-selector-button {
+            background: #667cff;
+            border: none;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 7px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .remove-resume-btn {
+            background: transparent;
+            border: 1px solid #4a3650;
+            color: #d98ca3;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .remove-resume-btn:hover {
+            background: #241a2a;
+            border-color: #d98ca3;
+            color: #f0a8bb;
+        }
+
+        .apply-btn {
+            width: fit-content;
+            background: #667cff;
+            border: none;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .apply-btn:hover {
+            background: #7b8cff;
+        }
+
+        /* Uploaded Resume */
+
+        .uploaded-resume {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1b2641;
+            border-radius: 10px;
+            border: 1px solid #25304d;
+        }
+
+        .uploaded-resume-label {
+            color: #7f8dab;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .uploaded-resume-name {
+            color: #e8ecf7;
+            font-size: 14px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .analyze-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #9daeff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .analyze-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 25px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .apply-btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <div class="logo">
+                🚀 CareerPilot <span>AI</span>
+            </div>
+
+            <a href="/dashboard/" class="back">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <h1>📄 Resume Analyzer</h1>
+
+            <p>
+                Review your career profile and resume readiness.
+            </p>
+
+        </div>
+
+
+        <!-- Main Grid -->
+
+        <div class="grid">
+
+
+            <!-- Target Role -->
+
+            <div class="card">
+
+                <h2>🎯 Target Role</h2>
+
+                <div class="role">
+                    {{ profile.target_role|default:"Not added yet" }}
+                </div>
+
+            </div>
+
+
+            <!-- Resume Score -->
+
+            <div class="card">
+
+                <h2>📊 Profile Strength</h2>
+
+                <div class="score">
+                    {{ resume_score }}%
+                </div>
+
+                <div class="score-text">
+
+                    Complete your profile to improve your resume strength.
+
+                </div>
+
+            </div>
+
+
+            <!-- Skills -->
+
+            <div class="card">
+
+                <h2>🛠️ Your Skills</h2>
+
+                <div class="skills">
+
+                    {% if profile_skills %}
+
+                        {% for skill in profile_skills %}
+
+                            <span class="skill">
+                                {{ skill }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="value">
+                            No skills added yet
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Education -->
+
+            <div class="card">
+
+                <h2>🎓 Education</h2>
+
+                <div class="info-item">
+
+                    <div class="label">
+                        Education
+                    </div>
+
+                    <div class="value">
+
+                        {{ profile.education|default:"Not added yet" }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="label">
+                        Experience Level
+                    </div>
+
+                    <div class="value">
+
+                        {{ profile.experience_level|default:"Not added yet" }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- About -->
+
+        <div class="card score-card">
+
+            <h2>👤 About You</h2>
+
+            <div class="value">
+
+                {{ profile.bio|default:"No information added yet" }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Resume Upload -->
+
+        <div class="card score-card">
+
+            <h2>📤 Upload Your Resume</h2>
+
+            <div class="resume-upload-info">
+
+                Upload your latest PDF resume. After uploading,
+                you can analyze it against your target career role.
+
+            </div>
+
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                class="resume-upload-form"
+            >
+
+                {% csrf_token %}
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="apply-btn"
+                >
+                    Upload Resume →
+                </button>
+
+            </form>
+
+
+            <!-- Uploaded Resume -->
+
+            {% if profile.resume %}
+
+                <div class="uploaded-resume">
+
+                    <div class="uploaded-resume-label">
+                        CURRENT RESUME
+                    </div>
+
+                    <div class="uploaded-resume-name">
+
+                        {{ profile.resume.name }}
+
+                    </div>
+
+                    <a
+                        href="/resume-analyzer/"
+                        class="analyze-link"
+                    >
+                        Analyze Resume →
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="/resume/remove/"
+                        style="margin-top: 10px;"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="remove-resume-btn"
+                        >
+                            🗑 Remove Resume
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

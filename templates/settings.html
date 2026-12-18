@@ -1,0 +1,707 @@
+{% extends "base.html" %}
+
+{% block title %}Settings | CareerPilot AI{% endblock %}
+
+{% block content %}
+
+<style>
+    .settings-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px 0 50px;
+    }
+
+    .settings-header {
+        margin-bottom: 28px;
+    }
+
+    .settings-header h1 {
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 7px;
+    }
+
+    .settings-header p {
+        color: #8190b5;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .settings-card {
+        background: #0d1428;
+        border: 1px solid #202b48;
+        border-radius: 18px;
+        margin-bottom: 22px;
+        overflow: hidden;
+    }
+
+    .settings-card-header {
+        padding: 22px 26px;
+        border-bottom: 1px solid #202b48;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .settings-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #536dff, #9b5cff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        color: white;
+        box-shadow: 0 6px 20px rgba(91, 91, 255, 0.18);
+    }
+
+    .settings-card-header h2 {
+        margin: 0;
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 650;
+    }
+
+    .settings-card-header p {
+        margin: 4px 0 0;
+        color: #7180a5;
+        font-size: 12px;
+    }
+
+    .settings-body {
+        padding: 26px;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 28px;
+    }
+
+    .profile-avatar-section {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .profile-avatar {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #5b68ff, #9b5cff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        box-shadow: 0 8px 25px rgba(92, 86, 255, 0.25);
+    }
+
+    .profile-avatar-note {
+        text-align: center;
+        color: #667495;
+        font-size: 10px;
+        line-height: 1.5;
+        margin-top: 10px;
+    }
+
+    .settings-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .settings-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .settings-field label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #aab6d4;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .settings-input {
+        width: 100%;
+        height: 44px;
+        background: #111a31;
+        border: 1px solid #293554;
+        border-radius: 9px;
+        color: #ffffff;
+        padding: 0 13px;
+        outline: none;
+        font-size: 13px;
+        transition: 0.2s ease;
+    }
+
+    .settings-input:focus {
+        border-color: #6573ff;
+        box-shadow: 0 0 0 3px rgba(101, 115, 255, 0.10);
+    }
+
+    .settings-input.readonly {
+        color: #687697;
+        background: #0b1223;
+        border-color: #1e2943;
+        cursor: not-allowed;
+    }
+
+    .locked-label {
+        color: #667495;
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    .editable-label {
+        color: #7485ff;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .settings-footer {
+        padding: 17px 26px;
+        border-top: 1px solid #202b48;
+        display: flex;
+        justify-content: flex-end;
+        background: #0b1223;
+    }
+
+    .save-name-btn {
+        border: none;
+        border-radius: 9px;
+        padding: 11px 20px;
+        background: linear-gradient(135deg, #526cff, #8d5cff);
+        color: white;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: 0.2s ease;
+        box-shadow: 0 7px 18px rgba(91, 91, 255, 0.18);
+    }
+
+    .save-name-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 9px 22px rgba(91, 91, 255, 0.27);
+    }
+
+    .security-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .security-info h3 {
+        margin: 0;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .security-info p {
+        margin: 6px 0 0;
+        color: #7180a5;
+        font-size: 12px;
+    }
+
+    .change-password-btn {
+        border: 1px solid #39466d;
+        background: #151f3a;
+        color: #aeb9ff;
+        border-radius: 9px;
+        padding: 10px 17px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: 0.2s ease;
+    }
+
+    .change-password-btn:hover {
+        background: #1c294b;
+        border-color: #5969a5;
+    }
+
+    /* PASSWORD MODAL */
+
+    .password-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 20, 0.78);
+        backdrop-filter: blur(5px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        padding: 20px;
+    }
+
+    .password-overlay.show {
+        display: flex;
+    }
+
+    .password-modal {
+        width: 100%;
+        max-width: 440px;
+        background: #0d1428;
+        border: 1px solid #293554;
+        border-radius: 17px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+    }
+
+    .password-modal-header {
+        padding: 20px 23px;
+        border-bottom: 1px solid #202b48;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .password-modal-header h2 {
+        margin: 0;
+        color: #ffffff;
+        font-size: 17px;
+    }
+
+    .close-password {
+        border: none;
+        background: transparent;
+        color: #7583a6;
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    .password-modal-body {
+        padding: 23px;
+    }
+
+    .password-field {
+        margin-bottom: 17px;
+    }
+
+    .password-field label {
+        display: block;
+        color: #aab6d4;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .password-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 23px;
+    }
+
+    .cancel-password {
+        border: 1px solid #293554;
+        background: transparent;
+        color: #8996b7;
+        border-radius: 9px;
+        padding: 10px 17px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+        .profile-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-avatar-section {
+            justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .settings-fields {
+            grid-template-columns: 1fr;
+        }
+
+        .settings-field.full {
+            grid-column: auto;
+        }
+
+        .security-row {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<div class="settings-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="settings-header">
+        <h1>Settings</h1>
+        <p>Manage your CareerPilot AI account and security.</p>
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="settings-card">
+
+        <div class="settings-card-header">
+
+            <div class="settings-icon">
+                👤
+            </div>
+
+            <div>
+                <h2>Profile Information</h2>
+                <p>Manage the personal information associated with your account.</p>
+            </div>
+
+        </div>
+
+
+        <div class="settings-body">
+
+            <div class="profile-grid">
+
+                <!-- AVATAR -->
+
+                <div class="profile-avatar-section">
+
+                    <div>
+
+                        <div class="profile-avatar">
+                            {{ user.first_name|first|default:user.username|first|upper }}
+                        </div>
+
+                        <div class="profile-avatar-note">
+                            Profile 
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FIELDS -->
+
+                <div class="settings-fields">
+
+                    <!-- FULL NAME -->
+
+                    <div class="settings-field full">
+
+                        <label for="fullName">
+                            <span>Full Name</span>
+                            <span class="editable-label">Editable</span>
+                        </label>
+
+                        <input
+                            id="fullName"
+                            type="text"
+                            class="settings-input"
+                            value="{{ user.get_full_name }}"
+                            placeholder="Enter your full name"
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="settings-field">
+
+                        <label>
+                            <span>Email Address</span>
+                    
+                        </label>
+
+                        <input
+                            type="email"
+                            class="settings-input readonly"
+                            value="{{ user.email }}"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <!-- USERNAME -->
+
+                    <div class="settings-field">
+
+                        <label>
+                            <span>Username</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            class="settings-input readonly"
+                            value="{{ user.username }}"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="settings-footer">
+
+            <button
+                type="button"
+                class="save-name-btn"
+                onclick="saveName()"
+            >
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECURITY -->
+
+    <div class="settings-card">
+
+        <div class="settings-card-header">
+
+            <div class="settings-icon">
+                🔐
+            </div>
+
+            <div>
+                <h2>Account & Security</h2>
+                <p>Keep your CareerPilot AI account secure.</p>
+            </div>
+
+        </div>
+
+
+        <div class="settings-body">
+
+            <div class="security-row">
+
+                <div class="security-info">
+
+                    <h3>Password</h3>
+
+                    <p>
+                        Change your password to keep your account secure.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="change-password-btn"
+                    onclick="openPasswordModal()"
+                >
+                    Change Password
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PASSWORD MODAL -->
+
+<div
+    class="password-overlay"
+    id="passwordOverlay"
+>
+
+    <div class="password-modal">
+
+        <div class="password-modal-header">
+
+            <h2>Change Password</h2>
+
+            <button
+                type="button"
+                class="close-password"
+                onclick="closePasswordModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="password-modal-body">
+
+            <div class="password-field">
+
+                <label for="currentPassword">
+                    Current Password
+                </label>
+
+                <input
+                    id="currentPassword"
+                    type="password"
+                    class="settings-input"
+                    placeholder="Enter current password"
+                >
+
+            </div>
+
+
+            <div class="password-field">
+
+                <label for="newPassword">
+                    New Password
+                </label>
+
+                <input
+                    id="newPassword"
+                    type="password"
+                    class="settings-input"
+                    placeholder="Enter new password"
+                >
+
+            </div>
+
+
+            <div class="password-field">
+
+                <label for="confirmPassword">
+                    Confirm New Password
+                </label>
+
+                <input
+                    id="confirmPassword"
+                    type="password"
+                    class="settings-input"
+                    placeholder="Confirm new password"
+                >
+
+            </div>
+
+
+            <div class="password-actions">
+
+                <button
+                    type="button"
+                    class="cancel-password"
+                    onclick="closePasswordModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="save-name-btn"
+                    onclick="changePassword()"
+                >
+                    Update Password
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function saveName() {
+
+        const name = document
+            .getElementById("fullName")
+            .value
+            .trim();
+
+        if (!name) {
+            return;
+        }
+
+        const button = document.querySelector(".save-name-btn");
+
+        button.textContent = "Saved";
+
+        setTimeout(function () {
+            button.textContent = "Save Changes";
+        }, 1500);
+    }
+
+
+    function openPasswordModal() {
+
+        document
+            .getElementById("passwordOverlay")
+            .classList.add("show");
+
+    }
+
+
+    function closePasswordModal() {
+
+        document
+            .getElementById("passwordOverlay")
+            .classList.remove("show");
+
+    }
+
+
+    function changePassword() {
+
+        const currentPassword =
+            document.getElementById("currentPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            return;
+        }
+
+        /*
+         * Real Django password update will be connected
+         * in the backend next.
+         */
+
+    }
+
+
+    document
+        .getElementById("passwordOverlay")
+        .addEventListener("click", function(event) {
+
+            if (event.target === this) {
+                closePasswordModal();
+            }
+
+        });
+
+</script>
+
+{% endblock content %}

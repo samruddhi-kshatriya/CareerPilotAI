@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis | CareerPilot AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: auto;
+            padding: 35px 25px 60px;
+        }
+
+        /* =========================
+           TOPBAR
+        ========================= */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #667cff;
+        }
+
+        .back {
+            color: #aeb8d0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #8da0ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: #8fa2c7;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        /* =========================
+           HERO ANALYSIS CARD
+        ========================= */
+
+        .analysis-hero {
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(102, 124, 255, 0.16),
+                    transparent 35%
+                ),
+                #121a2f;
+
+            border: 1px solid #25304d;
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .hero-title {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .hero-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(102, 124, 255, 0.12);
+            border: 1px solid rgba(102, 124, 255, 0.3);
+            font-size: 22px;
+        }
+
+        .hero-title h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .hero-title p {
+            color: #7f8dab;
+            font-size: 13px;
+        }
+
+        .status-badge {
+            background: rgba(72, 187, 120, 0.1);
+            border: 1px solid rgba(72, 187, 120, 0.25);
+            color: #72d69b;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           TARGET ROLE
+        ========================= */
+
+        .target-box {
+            margin-top: 25px;
+            padding: 18px;
+            background: #0e162a;
+            border: 1px solid #25304d;
+            border-radius: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .target-label {
+            color: #7f8dab;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .target-role {
+            color: #e8ecf7;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .resume-name {
+            color: #8da0ff;
+            font-size: 13px;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        /* =========================
+           SCORE GRID
+        ========================= */
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .score-card {
+            background: #121a2f;
+            border: 1px solid #25304d;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .score-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .score-card h2 {
+            font-size: 17px;
+        }
+
+        .score-card-label {
+            color: #7f8dab;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .score-content {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* =========================
+           SCORE CIRCLE
+        ========================= */
+
+        .score-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+
+            background:
+                conic-gradient(
+                    #667cff var(--score),
+                    #25304d 0
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+
+            position: absolute;
+
+            width: 94px;
+            height: 94px;
+
+            border-radius: 50%;
+
+            background: #121a2f;
+        }
+
+        .score-number {
+            position: relative;
+            z-index: 1;
+
+            font-size: 27px;
+            font-weight: 700;
+            color: #8da0ff;
+        }
+
+        .score-description {
+            color: #8fa2c7;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .score-description strong {
+            color: #e8ecf7;
+        }
+
+        /* =========================
+           TWO COLUMN CONTENT
+        ========================= */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #121a2f;
+            border: 1px solid #25304d;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .card-header {
+            margin-bottom: 22px;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .card-header p {
+            color: #7f8dab;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skill-section {
+            margin-bottom: 25px;
+        }
+
+        .skill-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .skill-section-title span:first-child {
+            color: #dce2f2;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .skill-count {
+            color: #7f8dab;
+            font-size: 11px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .matched {
+            background: rgba(72, 187, 120, 0.09);
+            border: 1px solid rgba(72, 187, 120, 0.25);
+            color: #79d89f;
+        }
+
+        .missing {
+            background: rgba(255, 174, 84, 0.08);
+            border: 1px solid rgba(255, 174, 84, 0.25);
+            color: #f1b86f;
+        }
+
+        /* =========================
+           RESUME QUALITY
+        ========================= */
+
+        .quality-item {
+            margin-bottom: 20px;
+        }
+
+        .quality-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .quality-name {
+            color: #dce2f2;
+            font-size: 13px;
+        }
+
+        .quality-value {
+            color: #8da0ff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .progress {
+            height: 7px;
+            background: #202a43;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #667cff;
+            border-radius: 20px;
+        }
+
+        /* =========================
+           SECTIONS DETECTED
+        ========================= */
+
+        .section-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .section-item {
+            padding: 12px;
+            border-radius: 10px;
+            background: #0e162a;
+            border: 1px solid #25304d;
+            color: #cbd5ee;
+            font-size: 12px;
+        }
+
+        .section-item span {
+            color: #72d69b;
+            margin-right: 6px;
+        }
+
+        /* =========================
+           AI RECOMMENDATIONS
+        ========================= */
+
+        .recommendations-card {
+            margin-top: 20px;
+        }
+
+        .recommendation {
+            display: flex;
+            gap: 15px;
+            padding: 17px;
+            background: #0e162a;
+            border: 1px solid #25304d;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .recommendation:last-child {
+            margin-bottom: 0;
+        }
+
+        .recommendation-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(102, 124, 255, 0.1);
+            border: 1px solid rgba(102, 124, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .recommendation-content h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .recommendation-content p {
+            color: #8fa2c7;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 70px 25px;
+            background: #121a2f;
+            border: 1px solid #25304d;
+            border-radius: 20px;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: rgba(102, 124, 255, 0.1);
+            border: 1px solid rgba(102, 124, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .empty-state h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #8fa2c7;
+            max-width: 500px;
+            margin: auto;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .upload-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 11px 18px;
+            background: #667cff;
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .upload-link:hover {
+            background: #7b8cff;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .score-grid,
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                padding: 25px 15px 45px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .hero-top,
+            .target-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .resume-name {
+                text-align: left;
+            }
+
+            .score-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-list {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =========================
+         TOPBAR
+    ========================== -->
+
+    <div class="topbar">
+
+        <div class="logo">
+            🚀 CareerPilot <span>AI</span>
+        </div>
+
+        <a href="/resume/" class="back">
+            ← Back to Resume
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+
+    <div class="header">
+
+        <span class="eyebrow">
+            CAREERPILOT AI
+        </span>
+
+        <h1>
+            📊 Resume Analysis
+        </h1>
+
+        <p>
+            Understand how well your resume matches your target role,
+            identify missing skills, and discover practical improvements.
+        </p>
+
+    </div>
+
+
+    {% if profile.resume %}
+
+
+        <!-- =========================
+             ANALYSIS HERO
+        ========================== -->
+
+        <div class="analysis-hero">
+
+            <div class="hero-top">
+
+                <div class="hero-title">
+
+                    <div class="hero-icon">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Resume Intelligence
+                        </h2>
+
+                        <p>
+                            CareerPilot analysis of your uploaded resume
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-badge">
+                    ✓ RESUME UPLOADED
+                </div>
+
+            </div>
+
+
+            <!-- Target Role -->
+
+            <div class="target-box">
+
+                <div>
+
+                    <div class="target-label">
+                        TARGET ROLE
+                    </div>
+
+                    <div class="target-role">
+                        {{ profile.target_role|default:"Not specified" }}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="target-label">
+                        CURRENT RESUME
+                    </div>
+
+                    <div class="resume-name">
+                        {{ profile.resume.name }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SCORE CARDS
+        ========================== -->
+
+        <div class="score-grid">
+
+
+            <!-- Target Role Match -->
+
+            <div class="score-card">
+
+                <div class="score-card-header">
+
+                    <h2>
+                        🎯 Target Role Match
+                    </h2>
+
+                    <span class="score-card-label">
+                        ROLE ALIGNMENT
+                    </span>
+
+                </div>
+
+
+                <div class="score-content">
+
+                    <div
+                        class="score-circle"
+                        style="--score: {{ analysis.role_match|default:0 }}%;"
+                    >
+
+                        <div class="score-number">
+
+                            {% if analysis %}
+
+                                {{ analysis.role_match }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-description">
+
+                        {% if analysis %}
+
+                            <strong>
+                                {{ analysis.role_status }}
+                            </strong>
+
+                            <br>
+
+                            {{ analysis.role_message }}
+
+                        {% else %}
+
+                            Resume-to-role matching will appear
+                            after the analysis engine is connected.
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Resume Quality -->
+
+            <div class="score-card">
+
+                <div class="score-card-header">
+
+                    <h2>
+                        📄 Resume Quality
+                    </h2>
+
+                    <span class="score-card-label">
+                        RESUME QUALITY
+                    </span>
+
+                </div>
+
+
+                <div class="score-content">
+
+                    <div
+                        class="score-circle"
+                        style="--score: {{ analysis.resume_quality|default:0 }}%;"
+                    >
+
+                        <div class="score-number">
+
+                            {% if analysis %}
+
+                                {{ analysis.resume_quality }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-description">
+
+                        {% if analysis %}
+
+                            <strong>
+                                {{ analysis.quality_status }}
+                            </strong>
+
+                            <br>
+
+                            {{ analysis.quality_message }}
+
+                        {% else %}
+
+                            Resume quality will be calculated from
+                            structure, content, skills and completeness.
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             MAIN ANALYSIS CONTENT
+        ========================== -->
+
+        <div class="content-grid">
+
+
+            <!-- Skills Analysis -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                        🛠️ Skills Analysis
+                    </h2>
+
+                    <p>
+                        Compare skills detected in your resume
+                        with the requirements of your target role.
+                    </p>
+
+                </div>
+
+
+                <!-- Matched -->
+
+                <div class="skill-section">
+
+                    <div class="skill-section-title">
+
+                        <span>
+                            ✓ Matching Skills
+                        </span>
+
+                        <span class="skill-count">
+
+                            {% if analysis %}
+
+                                {{ analysis.matched_skills|length }} found
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="skills">
+
+                        {% if analysis.matched_skills %}
+
+                            {% for skill in analysis.matched_skills %}
+
+                                <span class="skill matched">
+                                    ✓ {{ skill }}
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <span class="skill missing">
+                                No matching skills detected
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Missing -->
+
+                <div class="skill-section">
+
+                    <div class="skill-section-title">
+
+                        <span>
+                            + Skills To Develop
+                        </span>
+
+                        <span class="skill-count">
+
+                            {% if analysis %}
+
+                                {{ analysis.missing_skills|length }} missing
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="skills">
+
+                        {% if analysis.missing_skills %}
+
+                            {% for skill in analysis.missing_skills %}
+
+                                <span class="skill missing">
+                                    + {{ skill }}
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <span class="skill matched">
+                                No major skill gaps detected
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Resume Quality Breakdown -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                        📈 Quality Breakdown
+                    </h2>
+
+                    <p>
+                        Key areas contributing to your resume quality.
+                    </p>
+
+                </div>
+
+
+                <div class="quality-item">
+
+                    <div class="quality-top">
+
+                        <span class="quality-name">
+                            Resume Structure
+                        </span>
+
+                        <span class="quality-value">
+
+                            {% if analysis %}
+
+                                {{ analysis.structure_score }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill"
+                            {% if analysis %}
+                                style="width: {{ analysis.structure_score }}%;"
+                            {% endif %}
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quality-item">
+
+                    <div class="quality-top">
+
+                        <span class="quality-name">
+                            Skills
+                        </span>
+
+                        <span class="quality-value">
+
+                            {% if analysis %}
+
+                                {{ analysis.skills_score }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill"
+                            {% if analysis %}
+                                style="width: {{ analysis.skills_score }}%;"
+                            {% endif %}
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quality-item">
+
+                    <div class="quality-top">
+
+                        <span class="quality-name">
+                            Experience
+                        </span>
+
+                        <span class="quality-value">
+
+                            {% if analysis %}
+
+                                {{ analysis.experience_score }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill"
+                            {% if analysis %}
+                                style="width: {{ analysis.experience_score }}%;"
+                            {% endif %}
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quality-item">
+
+                    <div class="quality-top">
+
+                        <span class="quality-name">
+                            Education
+                        </span>
+
+                        <span class="quality-value">
+
+                            {% if analysis %}
+
+                                {{ analysis.education_score }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-fill"
+                            {% if analysis %}
+                                style="width: {{ analysis.education_score }}%;"
+                            {% endif %}
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             DETECTED SECTIONS
+        ========================== -->
+
+        <div class="card" style="margin-top: 20px;">
+
+            <div class="card-header">
+
+                <h2>
+                    📑 Resume Sections Detected
+                </h2>
+
+                <p>
+                    Sections identified from your uploaded resume.
+                </p>
+
+            </div>
+
+
+            <div class="section-list">
+
+                {% if analysis.sections %}
+
+                    {% for section in analysis.sections %}
+
+                        <div class="section-item">
+
+                            <span>✓</span>
+
+                            {{ section }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="section-item">
+
+                        <span>—</span>
+
+                        Analysis not available yet
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             AI RECOMMENDATIONS
+        ========================== -->
+
+        <div class="card recommendations-card">
+
+            <div class="card-header">
+
+                <h2>
+                    💡 CareerPilot Recommendations
+                </h2>
+
+                <p>
+                    Practical improvements generated from your resume analysis.
+                </p>
+
+            </div>
+
+
+            {% if analysis.recommendations %}
+
+                {% for recommendation in analysis.recommendations %}
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+                            {{ recommendation.icon }}
+                        </div>
+
+                        <div class="recommendation-content">
+
+                            <h3>
+                                {{ recommendation.title }}
+                            </h3>
+
+                            <p>
+                                {{ recommendation.description }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="recommendation">
+
+                    <div class="recommendation-icon">
+                        🎯
+                    </div>
+
+                    <div class="recommendation-content">
+
+                        <h3>
+                            Personalized recommendations
+                        </h3>
+
+                        <p>
+                            CareerPilot will generate recommendations
+                            after the resume analysis engine is connected.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =========================
+             NO RESUME STATE
+        ========================== -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📄
+            </div>
+
+            <h2>
+                No Resume Uploaded
+            </h2>
+
+            <p>
+                Upload your latest PDF resume from your Resume page
+                to start analyzing your resume against your target career role.
+            </p>
+
+            <a
+                href="/resume/"
+                class="upload-link"
+            >
+                Upload Resume →
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+</body>
+
+</html>
